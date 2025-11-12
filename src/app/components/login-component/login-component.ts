@@ -21,7 +21,7 @@ export class LoginComponent {
 
     this._service.loginPost(nombre, contra).subscribe((response) => {
       console.log(nombre + ', ' + contra);
-      this.token = response;
+      this.token = response.response;
       this._service.setToken(this.token);
       console.log(this.token);
       this._router.navigate(['/usuario']);

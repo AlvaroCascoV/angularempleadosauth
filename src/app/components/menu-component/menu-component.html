@@ -17,11 +17,10 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" [routerLink]="['']">Home</a>
         </li>
-        @if (!_service.isLoggedIn()) {
         <li class="nav-item">
           <a class="nav-link" [routerLink]="['login']">Login</a>
         </li>
-        } @if (_service.isLoggedIn()) {
+
         <li class="nav-item">
           <a class="nav-link" [routerLink]="['usuario']">Usuario</a>
         </li>
@@ -31,7 +30,7 @@
         <li class="nav-item">
           <a class="nav-link" (click)="logout()" style="cursor: pointer">Logout</a>
         </li>
-        }
+
         <!-- <li class="nav-item dropdown">
           <a
             class="nav-link dropdown-toggle"

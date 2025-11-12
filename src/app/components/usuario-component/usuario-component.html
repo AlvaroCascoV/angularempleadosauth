@@ -1,1 +1,38 @@
-<p>usuario-component works!</p>
+<div class="container mt-4">
+  <h1 class="mb-4 text-primary">USUARIO</h1>
+  @if (empleado) {
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h2 class="h5 mb-0">Detalles del Empleado</h2>
+    </div>
+    <div class="card-body">
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          <strong>ID Empleado:</strong>
+          <span class="badge bg-secondary ms-2">{{ empleado.idEmpleado }}</span>
+        </li>
+        <li class="list-group-item">
+          <strong>Apellido:</strong>
+          <span class="text-muted ms-2">{{ empleado.apellido }}</span>
+        </li>
+        <li class="list-group-item">
+          <strong>Oficio:</strong>
+          <span class="text-muted ms-2">{{ empleado.oficio }}</span>
+        </li>
+        <li class="list-group-item">
+          <strong>Salario:</strong>
+          <span class="text-success fw-bold ms-2">{{
+            empleado.salario | currency : 'EUR' : 'symbol' : '1.2-2'
+          }}</span>
+        </li>
+        @if (empleado.director!=0) {
+        <li class="list-group-item">
+          <strong>Director:</strong>
+          <span class="text-muted ms-2">{{ empleado.director }}</span>
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+  }
+</div>

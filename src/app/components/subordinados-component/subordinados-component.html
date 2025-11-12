@@ -1,1 +1,32 @@
-<p>subordinados-component works!</p>
+<div class="container mt-4">
+  <h2 class="mb-4">Mis Subordinados</h2>
+
+  @if (subordinados && subordinados.length > 0) {
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-success">
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Apellido</th>
+          <th scope="col">Oficio</th>
+          <th scope="col">Salario</th>
+          <th scope="col">Director</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (empleado of subordinados; track empleado.idEmpleado) {
+        <tr>
+          <td>{{ empleado.idEmpleado }}</td>
+          <td>{{ empleado.apellido }}</td>
+          <td>{{ empleado.oficio }}</td>
+          <td>{{ empleado.salario | currency : 'EUR' : 'symbol' : '1.2-2' }}</td>
+          <td>{{ empleado.director }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @else {
+  <div class="alert alert-info text-center" role="alert">No tienes subordinados asignados.</div>
+  }
+</div>

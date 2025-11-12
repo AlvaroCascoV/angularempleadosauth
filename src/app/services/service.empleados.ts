@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Empleado } from '../models/empleados';
 
 @Injectable()
 export class ServiceEmpleados {
@@ -20,32 +21,39 @@ export class ServiceEmpleados {
   }
 
   setToken(token: string): void {
-    localStorage.setItem('accessToken', token);
+    environment.accessToken = token;
   }
 
   getToken(): string | null {
-    return localStorage.getItem('accessToken');
+    return environment.accessToken;
   }
 
   removeToken(): void {
-    localStorage.removeItem('accessToken');
+    environment.accessToken = null;
   }
 
   isLoggedIn(): boolean {
     return this.getToken() !== null;
   }
 
-  //   // Get headers with token for authenticated requests
-  //   getAuthHeaders(): HttpHeaders {
-  //     const token = this.getToken();
-  //     return new HttpHeaders()
-  //       .set('Content-type', 'application/json')
-  //       .set('Authorization', `Bearer ${token}`);
-  //   }
+  getAuthHeaders(): HttpHeaders {
+    const token = this.getToken();
+    return new HttpHeaders()
+      .set('Content-type', 'application/json')
+      .set('Authorization', `Bearer ${token}`);
+  }
 
-  //   getEmpleados(): Observable<Array> {
-  //     let request = 'api/empleados';
-  //     let url = environment.urlApiEmpleados + request;
-  //     return this._http.get<Array>(url);
-  //   }
+  getUsuario(): Observable<Empleado> {
+    let request = 'api/empleados/perfilempleado';
+    let url = environment.urlApiEmpleados + request;
+    let header = this.getAuthHeaders();
+    return this._http.get<Empleado>(url, { headers: header });
+  }
+
+  getSubordinados(): Observable<Array<Empleado>> {
+    let request = '/api/Empleados/Subordinados';
+    let url = environment.urlApiEmpleados + request;
+    let header = this.getAuthHeaders();
+    return this._http.get<Array<Empleado>>(url, { headers: header });
+  }
 }
